@@ -97,38 +97,70 @@ function closeInput() {
 }
 
 function displayItems(data) {
-    const tbody = document.getElementById('ice-creams');
-    tbody.replaceChildren();
+    const grid = document.getElementById('ice-creams');
+    grid.replaceChildren();
 
     const count = data.length;
     document.getElementById('counter').textContent =
-        `${count} ${count === 1 ? 'flavor' : 'flavors'} on the menu`;
+        `${count} ${count === 1 ? 'טעם' : 'טעמים'} בתפריט`;
+
+    if (count === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'התפריט עדיין ריק. הוסיפו את הגלידה הראשונה שלכם!';
+        grid.appendChild(empty);
+        iceCreams = data;
+        return;
+    }
+
+    const colors = ['#ef7699', '#f4b26d', '#9bd5b4', '#a894c4', '#f3d36f', '#91b6dc'];
+    const splashes = ['#ffe3ec', '#fff0d7', '#dff4e8', '#ede7f7', '#fff6ce', '#deefff'];
 
     for (const item of data) {
-        const row = tbody.insertRow();
-        const dairyFreeCell = row.insertCell();
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.disabled = true;
-        checkbox.checked = item.isDairyFree;
-        checkbox.setAttribute('aria-label', `${item.name} is dairy-free`);
-        dairyFreeCell.appendChild(checkbox);
+        const card = document.createElement('article');
+        card.className = 'flavor-card';
 
-        row.insertCell().textContent = item.name;
+        const art = document.createElement('div');
+        art.className = 'flavor-art';
+        art.style.setProperty('--card-color', colors[item.id % colors.length]);
+        art.style.setProperty('--card-splash', splashes[item.id % splashes.length]);
 
-        const actions = row.insertCell();
+        const scoop = document.createElement('span');
+        scoop.className = 'flavor-scoop';
+        const cone = document.createElement('span');
+        cone.className = 'flavor-cone';
+        art.append(scoop, cone);
+
+        const details = document.createElement('div');
+        details.className = 'flavor-details';
+
+        const name = document.createElement('h3');
+        name.className = 'flavor-name';
+        name.textContent = item.name;
+
+        const badge = document.createElement('span');
+        badge.className = item.isDairyFree
+            ? 'dairy-badge'
+            : 'dairy-badge regular-badge';
+        badge.textContent = item.isDairyFree ? 'ללא מוצרי חלב' : 'גלידה עם חלב';
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
         const editButton = document.createElement('button');
         editButton.type = 'button';
-        editButton.textContent = 'Edit';
+        editButton.textContent = 'עריכה';
         editButton.addEventListener('click', () => displayEditForm(item.id));
 
         const deleteButton = document.createElement('button');
         deleteButton.type = 'button';
         deleteButton.className = 'secondary';
-        deleteButton.textContent = 'Delete';
+        deleteButton.textContent = 'מחיקה';
         deleteButton.addEventListener('click', () => deleteItem(item.id));
 
         actions.append(editButton, deleteButton);
+        details.append(name, badge, actions);
+        card.append(art, details);
+        grid.appendChild(card);
     }
 
     iceCreams = data;

@@ -1,57 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ice Cream Shop</title>
+    <title>גלידריית הוורד</title>
     <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-    <main>
-        <h1>Ice Cream Shop</h1>
-        <p class="intro">Manage the flavors on today's menu.</p>
+    <div class="page-decor decor-left" aria-hidden="true"></div>
+    <div class="page-decor decor-right" aria-hidden="true"></div>
 
-        <section>
-            <h2>Add a flavor</h2>
-            <form id="add-form">
-                <label for="add-name">Flavor name</label>
-                <input type="text" id="add-name" placeholder="New ice cream flavor" required>
-                <label class="checkbox-label">
-                    <input type="checkbox" id="add-isDairyFree">
-                    Dairy-free
-                </label>
-                <button type="submit">Add flavor</button>
-            </form>
-        </section>
+    <main class="app-shell">
+        <header class="hero">
+            <div class="brand-mark" aria-hidden="true">
+                <span class="mini-scoop"></span>
+                <span class="mini-cone"></span>
+            </div>
+            <div>
+                <p class="eyebrow">הגלידה הכי מתוקה בשכונה</p>
+                <h1>גלידריית הוורד</h1>
+            </div>
+        </header>
 
-        <section id="editForm" hidden>
-            <h2>Edit flavor</h2>
-            <form id="edit-form">
-                <input type="hidden" id="edit-id">
-                <label for="edit-name">Flavor name</label>
-                <input type="text" id="edit-name" required>
-                <label class="checkbox-label">
-                    <input type="checkbox" id="edit-isDairyFree">
-                    Dairy-free
-                </label>
-                <button type="submit">Save changes</button>
-                <button type="button" class="secondary" id="close-edit">Cancel</button>
-            </form>
-        </section>
+        <div class="dashboard">
+            <aside class="menu-panel">
+                <section class="add-panel" aria-labelledby="add-heading">
+                    <div class="panel-heading">
+                        <span class="heading-icon" aria-hidden="true">+</span>
+                        <div>
+                            <p>מנה חדשה</p>
+                            <h2 id="add-heading">הוסיפו גלידה</h2>
+                        </div>
+                    </div>
+                    <form id="add-form">
+                        <label for="add-name">שם הטעם</label>
+                        <input type="text" id="add-name" placeholder="למשל: תות וקצפת" required>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="add-isDairyFree">
+                            <span>ללא מוצרי חלב</span>
+                        </label>
+                        <button type="submit" class="primary-button">
+                            <span aria-hidden="true">+</span>
+                            הוספה לתפריט
+                        </button>
+                    </form>
+                </section>
 
-        <p id="message" role="status" aria-live="polite"></p>
-        <p id="counter"></p>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">Dairy-free</th>
-                        <th scope="col">Flavor</th>
-                        <th scope="col"><span class="visually-hidden">Actions</span></th>
-                    </tr>
-                </thead>
-                <tbody id="ice-creams"></tbody>
-            </table>
+                <section id="editForm" class="edit-panel" hidden aria-labelledby="edit-heading">
+                    <div class="panel-heading">
+                        <span class="heading-icon" aria-hidden="true">✎</span>
+                        <h2 id="edit-heading">עריכת גלידה</h2>
+                    </div>
+                    <form id="edit-form">
+                        <input type="hidden" id="edit-id">
+                        <label for="edit-name">שם הטעם</label>
+                        <input type="text" id="edit-name" required>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="edit-isDairyFree">
+                            <span>ללא מוצרי חלב</span>
+                        </label>
+                        <div class="edit-actions">
+                            <button type="submit" class="primary-button">שמירת שינויים</button>
+                            <button type="button" class="secondary" id="close-edit">ביטול</button>
+                        </div>
+                    </form>
+                </section>
+            </aside>
+
+            <section class="flavors-panel" aria-labelledby="flavors-heading">
+                <div class="flavors-header">
+                    <div>
+                        <p class="eyebrow">היום בתפריט</p>
+                        <h2 id="flavors-heading">טעמים מתוקים</h2>
+                    </div>
+                    <p id="counter" class="counter"></p>
+                </div>
+                <p id="message" class="message" role="status" aria-live="polite"></p>
+                <div id="ice-creams" class="flavor-grid"></div>
+            </section>
         </div>
     </main>
     <script src="js/site.js"></script>

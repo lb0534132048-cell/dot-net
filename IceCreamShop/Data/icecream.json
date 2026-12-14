@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "Id": 1,
+    "Name": "\u05EA\u05D5\u05EA",
+    "IsDairyFree": true
+  },
+  {
+    "Id": 2,
+    "Name": "\u05D1\u05E0\u05E0\u05D4",
+    "IsDairyFree": false
+  },
+  {
+    "Id": 3,
+    "Name": "\u05E7\u05E6\u05E4\u05EA \u05D5\u05D5\u05E0\u05D9\u05DC",
+    "IsDairyFree": false
+  }
+]
