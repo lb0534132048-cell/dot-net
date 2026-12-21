@@ -4,6 +4,7 @@ namespace IceCreamShop.Models;
 
 public class IceCream
 {
+    public int UserId { get; set; }
     public int Id { get; set; }
 
     [Required]

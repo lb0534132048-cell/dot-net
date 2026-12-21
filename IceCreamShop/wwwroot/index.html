@@ -22,7 +22,27 @@
             </div>
         </header>
 
-        <div class="dashboard">
+        <!-- Login screen: shown when there is no valid token -->
+        <section id="login-panel" class="auth-panel" aria-labelledby="login-heading">
+            <div class="panel-heading">
+                <span class="heading-icon" aria-hidden="true">🔑</span>
+                <div>
+                    <p>כניסה לניהול התפריט</p>
+                    <h2 id="login-heading">התחברות</h2>
+                </div>
+            </div>
+            <form id="login-form">
+                <label for="login-username">שם משתמש</label>
+                <input type="text" id="login-username" autocomplete="username" required>
+                <label for="login-password">סיסמה</label>
+                <input type="password" id="login-password" autocomplete="current-password" required>
+                <button type="submit" class="primary-button">התחברות</button>
+            </form>
+            <p id="login-message" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Shop screen: shown after a successful login -->
+        <div id="shop-panel" class="dashboard" hidden>
             <aside class="menu-panel">
                 <section class="add-panel" aria-labelledby="add-heading">
                     <div class="panel-heading">
@@ -64,6 +84,11 @@
                             <button type="button" class="secondary" id="close-edit">ביטול</button>
                         </div>
                     </form>
+                </section>
+
+                <section class="logout-panel">
+                    <p id="login-status"></p>
+                    <button type="button" class="secondary" id="logout-button">התנתקות</button>
                 </section>
             </aside>
 

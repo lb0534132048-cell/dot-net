@@ -1,11 +1,13 @@
 using IceCreamShop.Interfaces;
 using IceCreamShop.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IceCreamShop.Controllers;
 
 [ApiController]
 [Route("[controller]")]
+[Authorize]
 public class IceCreamController : ControllerBase
 {
     private readonly IIceCreamService _iceCreamService;
@@ -16,28 +18,20 @@ public class IceCreamController : ControllerBase
     }
 
     [HttpGet]
-
-    public ActionResult<List<IceCream>> GetAll() 
-    {
-          
-         return _iceCreamService.GetAll();
-
-    
-    }     
+    public ActionResult<List<IceCream>> GetAll() => _iceCreamService.GetAll();
 
     [HttpGet("{id:int}")]
     public ActionResult<IceCream> Get(int id)
     {
-        
         var iceCream = _iceCreamService.Get(id);
         return iceCream is null ? NotFound() : iceCream;
     }
 
     [HttpPost]
-    public ActionResult<IceCream> Create(IceCream iceCream)
+    public IActionResult Create(IceCream iceCream)
     {
         _iceCreamService.Add(iceCream);
-        return CreatedAtAction(nameof(Get), new { id = iceCream.Id }, iceCream);
+        return CreatedAtAction(nameof(Create), new { id = iceCream.Id }, iceCream);
     }
 
     [HttpPut("{id:int}")]
@@ -66,6 +60,6 @@ public class IceCreamController : ControllerBase
         }
 
         _iceCreamService.Delete(id);
-        return NoContent();
+        return Content(_iceCreamService.Count.ToString());
     }
 }
