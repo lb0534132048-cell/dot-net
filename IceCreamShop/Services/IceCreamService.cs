@@ -1,33 +1,37 @@
-using System.Text.Json;
 using IceCreamShop.Interfaces;
 using IceCreamShop.Models;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace IceCreamShop.Services;
 
 public class IceCreamService : IIceCreamService
 {
-    private readonly List<IceCream> _iceCreams;
-    private readonly string _filePath;
+    private readonly IIceCreamRepository _repository;
+    private readonly int _activeUserId;
 
-    public IceCreamService(IWebHostEnvironment webHost)
+    public IceCreamService(IIceCreamRepository repository, IActiveUser activeUser)
     {
-        _filePath = Path.Combine(webHost.ContentRootPath, "Data", "icecream.json");
-        using var jsonFile = File.OpenText(_filePath);
-        _iceCreams = JsonSerializer.Deserialize<List<IceCream>>(
-            jsonFile.ReadToEnd(),
-            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
-            ?? throw new InvalidDataException($"The menu file '{_filePath}' contains no JSON array.");
+        _repository = repository;
+        _activeUserId = activeUser.ActiveUser?.Id
+            ?? throw new InvalidOperationException("Active user is required");
     }
 
-    public List<IceCream> GetAll() => _iceCreams;
+    public List<IceCream> GetAll()
+        => _repository
+            .GetAll()
+            .Where(iceCream => iceCream.UserId == _activeUserId)
+            .ToList();
 
-    public IceCream? Get(int id) => _iceCreams.FirstOrDefault(iceCream => iceCream.Id == id);
+    public IceCream? Get(int id)
+    {
+        var iceCream = _repository.Get(id);
+        return iceCream?.UserId == _activeUserId ? iceCream : null;
+    }
 
     public void Add(IceCream iceCream)
     {
-        iceCream.Id = _iceCreams.Count == 0 ? 1 : _iceCreams.Max(item => item.Id) + 1;
-        _iceCreams.Add(iceCream);
-        SaveToFile();
+        iceCream.UserId = _activeUserId;
+        _repository.Add(iceCream);
     }
 
     public void Delete(int id)
@@ -38,28 +42,39 @@ public class IceCreamService : IIceCreamService
             return;
         }
 
-        _iceCreams.Remove(iceCream);
-        SaveToFile();
-    }
-
-    public void Update(IceCream iceCream)
-    {
-        var index = _iceCreams.FindIndex(item => item.Id == iceCream.Id);
-        if (index < 0)
+        if (iceCream.UserId != _activeUserId)
         {
             return;
         }
 
-        _iceCreams[index] = iceCream;
-        SaveToFile();
+        _repository.Delete(id);
     }
 
-    public int Count => _iceCreams.Count;
-
-    private void SaveToFile()
+    public void Update(IceCream iceCream)
     {
-        File.WriteAllText(_filePath, JsonSerializer.Serialize(
-            _iceCreams,
-            new JsonSerializerOptions { WriteIndented = true }));
+        if (iceCream.UserId != _activeUserId)
+        {
+            return;
+        }
+
+        var existing = _repository.Get(iceCream.Id);
+        if (existing?.UserId != _activeUserId)
+        {
+            return;
+        }
+
+        _repository.Update(iceCream);
+    }
+
+    public int Count => GetAll().Count;
+}
+
+public static partial class IceCreamShopExtensions
+{
+    public static IServiceCollection AddIceCream(this IServiceCollection services)
+    {
+        services.AddSingleton<IIceCreamRepository, IceCreamRepository>();
+        services.AddScoped<IIceCreamService, IceCreamService>();
+        return services;
     }
 }

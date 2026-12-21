@@ -1,384 +1,826 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="תיעוד, סקירת מצב והצעות להמשך לפרויקט Ice Cream Shop">
-    <title>תיעוד וסקירת פרויקט — Ice Cream Shop</title>
-    <style>
-        :root {
-            color-scheme: light;
-            --ink: #29233a;
-            --muted: #625c70;
-            --paper: #fffaf5;
-            --card: #ffffff;
-            --line: #e8dced;
-            --accent: #713e83;
-            --accent-soft: #f3eaf5;
-            --warning: #fff4d8;
-            --warning-line: #d7a42a;
-            --good: #e8f6ed;
-            --good-line: #3a8b56;
-            font-family: "Segoe UI", Arial, sans-serif;
-            color: var(--ink);
-            background: var(--paper);
-            line-height: 1.7;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדריך מלא — IceCreamShop</title>
+<style>
+  :root {
+    --bg: #fbf7f4;
+    --surface: #ffffff;
+    --surface-soft: #fff8f5;
+    --ink: #2f2422;
+    --ink-soft: #6b5a55;
+    --muted: #9a8882;
+    --line: #f0e2dc;
+    --line-strong: #e6d2ca;
+    --pink: #e86a92;
+    --pink-deep: #c94a74;
+    --pink-soft: #fdeef3;
+    --mint: #3f9a6d;
+    --mint-soft: #e9f7ef;
+    --amber: #a9761a;
+    --amber-soft: #fff6e2;
+    --blue: #3a6ea5;
+    --blue-soft: #eaf2fb;
+    --shadow: 0 1px 2px rgba(60, 40, 35, .04), 0 10px 30px rgba(60, 40, 35, .06);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 40px 20px 80px;
+    font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 400px at 100% -10%, #ffe9f0 0%, transparent 60%),
+      radial-gradient(700px 350px at -10% 10%, #fff3d9 0%, transparent 55%),
+      var(--bg);
+    line-height: 1.75; font-size: 16px;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; }
 
-        * { box-sizing: border-box; }
+  .hero {
+    display: flex; align-items: center; gap: 18px;
+    padding: 28px 30px; margin-bottom: 26px;
+    background: linear-gradient(135deg, #ffffff 0%, #fff4f7 100%);
+    border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
+  }
+  .hero .logo {
+    width: 72px; height: 72px; flex: 0 0 72px;
+    display: grid; place-items: center; font-size: 2.1rem;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffe3ec, #ffd0de);
+    box-shadow: inset 0 0 0 3px #fff, 0 8px 20px rgba(232, 106, 146, .25);
+  }
+  .hero h1 { margin: 0; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.2; }
+  .hero p { margin: 6px 0 0; color: var(--ink-soft); font-size: .95rem; }
 
-        body { margin: 0; padding: 2rem 1rem 4rem; }
-        main { max-width: 1000px; margin: 0 auto; }
-        header {
-            padding: 2rem;
-            border-radius: 18px;
-            color: #fff;
-            background: linear-gradient(130deg, #713e83, #a75e91);
-        }
-        header h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 5vw, 2.8rem); }
-        header p { margin: .25rem 0; }
-        h2 { margin: 2.2rem 0 .7rem; color: var(--accent); }
-        h3 { margin: 1.2rem 0 .4rem; }
-        a { color: #5e3070; }
-        .subtitle { opacity: .94; }
-        .card {
-            margin: 1rem 0;
-            padding: 1.1rem 1.3rem;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            background: var(--card);
-        }
-        .notice, .success {
-            margin: 1rem 0;
-            padding: .8rem 1rem;
-            border-right: 5px solid var(--warning-line);
-            border-radius: 8px;
-            background: var(--warning);
-        }
-        .success {
-            border-color: var(--good-line);
-            background: var(--good);
-        }
-        .muted { color: var(--muted); }
-        code, pre {
-            direction: ltr;
-            text-align: left;
-            font-family: Consolas, "Courier New", monospace;
-        }
-        code {
-            padding: .08rem .3rem;
-            border-radius: 4px;
-            background: #f2eef4;
-            overflow-wrap: anywhere;
-        }
-        pre {
-            padding: 1rem;
-            overflow-x: auto;
-            border-radius: 8px;
-            color: #f5eff8;
-            background: #25202d;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--card);
-        }
-        th, td {
-            padding: .7rem;
-            border: 1px solid var(--line);
-            vertical-align: top;
-            text-align: right;
-        }
-        th { background: var(--accent-soft); }
-        .tag {
-            display: inline-block;
-            padding: .08rem .5rem;
-            border-radius: 999px;
-            color: #542869;
-            background: var(--accent-soft);
-            font-size: .88rem;
-            white-space: nowrap;
-        }
-        .small { font-size: .92rem; }
-        footer {
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-        }
-        @media (max-width: 650px) {
-            body { padding: 1rem .6rem 2rem; }
-            header { padding: 1.3rem; }
-            .card { padding: .9rem; }
-            table { font-size: .92rem; }
-            th, td { padding: .5rem; }
-        }
-    </style>
+  .toc {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 24px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .toc h2 { margin: 0 0 8px; font-size: 1rem; color: var(--pink-deep); }
+  .toc ol { margin: 0; padding-inline-start: 20px; columns: 2; column-gap: 30px; }
+  .toc li { margin: 3px 0; }
+  .toc a { color: var(--ink-soft); text-decoration: none; }
+  .toc a:hover { color: var(--pink-deep); text-decoration: underline; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px 28px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 14px; font-size: 1.25rem; letter-spacing: -.01em;
+  }
+  .card h2 .num {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; flex: 0 0 32px;
+    border-radius: 10px; background: var(--pink-soft);
+    color: var(--pink-deep); font-size: .95rem; font-weight: 800;
+  }
+  .card h3 { margin: 22px 0 10px; font-size: 1.02rem; color: var(--pink-deep); }
+  .card h4 { margin: 16px 0 6px; font-size: .95rem; color: var(--ink); }
+  .card p { margin: 8px 0; color: var(--ink-soft); }
+  .card ul, .card ol { margin: 8px 0; padding-inline-start: 22px; color: var(--ink-soft); }
+  .card li { margin: 6px 0; }
+  .card li strong { color: var(--ink); }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    direction: ltr; display: inline-block;
+    padding: 1px 7px; border-radius: 6px;
+    background: #f7eef1; color: #a83a60;
+    font-size: .88em; line-height: 1.5; vertical-align: middle;
+  }
+  pre {
+    direction: ltr; text-align: left;
+    background: #2f2320; color: #f8e9e4;
+    padding: 14px 16px; border-radius: 12px;
+    overflow-x: auto; font-family: Consolas, "Courier New", monospace;
+    font-size: .86rem; line-height: 1.6; margin: 10px 0;
+  }
+  pre .c { color: #9fd3b4; }
+  pre .k { color: #ffb3c9; }
+  pre .s { color: #ffe08a; }
+  pre .n { color: #b8d4ff; }
+
+  .table-wrap { overflow-x: auto; margin: 10px 0; border-radius: 14px; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  th, td { padding: 11px 14px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { background: var(--surface-soft); color: var(--ink-soft); font-weight: 700; font-size: .85rem; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fffafb; }
+
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: .76rem; font-weight: 700; white-space: nowrap; line-height: 1.7;
+  }
+  .badge.new { background: var(--mint-soft); color: var(--mint); }
+  .badge.changed { background: var(--amber-soft); color: var(--amber); }
+  .badge.ok { background: var(--mint-soft); color: var(--mint); }
+  .badge.info { background: var(--blue-soft); color: var(--blue); }
+
+  .note, .success, .warn {
+    padding: 14px 16px; border-radius: 12px; margin: 14px 0; font-size: .94rem;
+  }
+  .note { background: var(--amber-soft); border: 1px solid #f5e3b8; color: #7a5a14; }
+  .note strong { color: #6b4e0f; }
+  .success { background: var(--mint-soft); border: 1px solid #c9ead7; color: #2e6b4c; }
+  .success strong { color: #245a3e; }
+  .warn { background: var(--blue-soft); border: 1px solid #c5dbf2; color: #2c4f7a; }
+  .warn strong { color: #1f3f63; }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 6px; }
+  .flow .step {
+    padding: 8px 14px; border-radius: 12px;
+    background: var(--surface-soft); border: 1px solid var(--line-strong);
+    font-size: .9rem; font-weight: 600; color: var(--ink);
+  }
+  .flow .step.accent { background: var(--pink-soft); border-color: #f7c9d8; color: var(--pink-deep); }
+  .flow .arrow { color: var(--pink); font-weight: 800; font-size: 1.05rem; }
+
+  .password-box {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    padding: 18px 20px; margin: 14px 0; border-radius: 16px;
+    background: linear-gradient(135deg, #fff4f8, #fff9f2);
+    border: 1px solid #f7d3df;
+  }
+  .password-box .label { color: var(--ink-soft); font-size: .9rem; font-weight: 600; }
+  .password-box .value {
+    font-family: Consolas, "Courier New", monospace; direction: ltr;
+    font-size: 1.35rem; font-weight: 700; color: var(--pink-deep);
+    background: #fff; padding: 6px 14px; border-radius: 10px;
+    border: 1px solid #f3c3d3; letter-spacing: .02em;
+  }
+  .password-box .hint { color: var(--muted); font-size: .85rem; }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 12px 0; }
+  .steps li {
+    counter-increment: step; position: relative;
+    padding: 10px 46px 10px 0; border-bottom: 1px dashed var(--line);
+    color: var(--ink-soft);
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(step); position: absolute; right: 0; top: 10px;
+    width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--pink-soft);
+    color: var(--pink-deep); font-size: .82rem; font-weight: 800;
+  }
+  .steps li strong { color: var(--ink); }
+
+  .file-block {
+    border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; margin: 12px 0; background: var(--surface-soft);
+  }
+  .file-block .file-name {
+    font-family: Consolas, monospace; direction: ltr; display: inline-block;
+    font-size: .9rem; font-weight: 700; color: var(--pink-deep);
+    background: #fff; padding: 3px 10px; border-radius: 8px;
+    border: 1px solid var(--line-strong); margin-bottom: 8px;
+  }
+  .file-block .file-desc { color: var(--ink-soft); font-size: .93rem; margin: 6px 0; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: .85rem;
+    margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 18px 12px 50px; font-size: 15px; }
+    .hero { padding: 20px; gap: 14px; }
+    .hero .logo { width: 56px; height: 56px; flex-basis: 56px; font-size: 1.6rem; border-radius: 16px; }
+    .card { padding: 20px 16px; }
+    .toc ol { columns: 1; }
+    .password-box { padding: 14px; }
+    .password-box .value { font-size: 1.15rem; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .card, .hero { box-shadow: none; break-inside: avoid; }
+  }
+</style>
 </head>
 <body>
-<main>
-    <header>
-        <h1>Ice Cream Shop</h1>
-        <p class="subtitle">תיעוד מלא, סקירת מצב והמלצות להמשך</p>
-        <p>פרויקט ASP.NET Core המבוסס על מבנה הדוגמה Weather Forecast ועל פרויקט חנות הפיצה של המורה.</p>
-    </header>
+<div class="wrap">
 
-    <section aria-labelledby="summary">
-        <h2 id="summary">סיכום קצר</h2>
-        <div class="card">
-            <p>
-                הפרויקט כולל API לניהול טעמי גלידה, ממשק דפדפן, שמירת נתונים בקובץ JSON,
-                middleware לסגירת החנות, Swagger ודוגמת Weather Forecast.
-                המבנה הוא של ASP.NET Core עם Controllers, מודלים, שירות וממשק שירות.
-            </p>
-            <div class="success">
-                <strong>מצב בדיקות:</strong>
-                הבנייה האחרונה הצליחה ללא שגיאות ואזהרות. בבדיקות HTTP התקבלו תשובות תקינות
-                מהאתר, מ-Swagger, מ-Weather Forecast ומ-API הגלידות. גם תרחישי CRUD ותגובה
-                503 כשהחנות סגורה נבדקו.
-            </div>
-            <div class="notice">
-                <strong>הערת נתונים:</strong>
-                בזמן הסקירה, <code>Data/icecream.json</code> מכיל 3 טעמים, בעוד
-                <code>icecream.json</code> שבשורש מכיל 4 (כולל Vanilla). השירות משתמש בקובץ שבתיקיית
-                <code>Data</code>. לא העתקתי אליו מחדש את נתוני הפתיחה כדי לא למחוק שינוי שנעשה במהלך
-                שימוש בפרויקט.
-            </div>
-        </div>
-    </section>
+  <header class="hero">
+    <div class="logo" aria-hidden="true">🍦</div>
+    <div>
+      <h1>מדריך מלא — IceCreamShop</h1>
+      <p>מה בנינו, איך זה עובד, וכל קובץ עם הקוד שלו — בשפה פשוטה</p>
+    </div>
+  </header>
 
-    <section aria-labelledby="run">
-        <h2 id="run">הפעלה</h2>
-        <div class="card">
-            <p>נדרש .NET 10 SDK. פותחים PowerShell בתיקיית הפרויקט:</p>
-            <pre><code>cd C:\תכנות\core\all\dot-net\IceCreamShop
-dotnet restore
-dotnet run</code></pre>
-            <p>בפרופיל הפיתוח:</p>
-            <ul>
-                <li>Swagger: <code>https://localhost:5001/swagger</code></li>
-                <li>ממשק החנות: <code>https://localhost:5001/</code></li>
-                <li>Weather Forecast: <code>https://localhost:5001/WeatherForecast</code></li>
-                <li>API גלידות: <code>https://localhost:5001/IceCream</code></li>
-            </ul>
-            <p class="muted small">
-                אפשר להריץ <code>dotnet build</code> כדי לבנות בלבד. הפורטים שמוגדרים בפרופיל הם
-                5000 ו-5001; אם אחד תפוס, יש לבחור פורט אחר. הכתובת 5099 ששימשה בבדיקות אינה
-                בהכרח כתובת ההרצה הרגילה.
-            </p>
-        </div>
-    </section>
+  <nav class="toc">
+    <h2>תוכן העניינים</h2>
+    <ol>
+      <li><a href="#s1">הסבר כללי — מה זה בכלל</a></li>
+      <li><a href="#s2">הסיפור של הפרויקט — מה קרה</a></li>
+      <li><a href="#s3">השגיאה שתוקנה</a></li>
+      <li><a href="#s4">איך זה עובד — זרימת הבקשה</a></li>
+      <li><a href="#s5">כל קובץ והקוד שלו</a></li>
+      <li><a href="#s6">איך מפעילים ומתחברים</a></li>
+      <li><a href="#s7">מה נבדק — התוצאות</a></li>
+      <li><a href="#s8">מילון מושגים</a></li>
+    </ol>
+  </nav>
 
-    <section aria-labelledby="architecture">
-        <h2 id="architecture">איך הפרויקט בנוי</h2>
-        <div class="card">
-            <p>המסלול של בקשת API הוא:</p>
-            <pre><code>דפדפן / לקוח API
-    → middleware לסגירת החנות
-    → Controller
-    → IIceCreamService
-    → IceCreamService
-    → Data/icecream.json</code></pre>
-            <p>
-                <a href="../Program.cs">Program.cs</a> רושם Controllers, Swagger ואת השירות
-                <code>IIceCreamService</code>, ומגדיר את סדר ה-middleware. תיעוד Swagger פעיל
-                רק בסביבת Development. כשהחנות פתוחה, בקשות לדף עוברות דרך static files ובקשות API
-                ממופות ל-Controllers. המיקום של middleware הסגירה לפני קבצים סטטיים ו-Controllers
-                גורם לו לעצור גם את ממשק החנות וגם את ה-API; Swagger נרשם לפניו.
-            </p>
-        </div>
-        <table>
-            <thead>
-                <tr><th>קובץ / תיקייה</th><th>תפקיד</th></tr>
-            </thead>
-            <tbody>
-                <tr><td><a href="../IceCreamShop.csproj">IceCreamShop.csproj</a></td><td>הגדרות Web SDK, יעד .NET 10 ותלות Swagger.</td></tr>
-                <tr><td><a href="../Program.cs">Program.cs</a></td><td>נקודת הכניסה, רישום תלויות והרכבת צינור הבקשות.</td></tr>
-                <tr><td><a href="../Controllers/IceCreamController.cs">Controllers/IceCreamController.cs</a></td><td>נקודות הקצה של יצירה, קריאה, עדכון ומחיקה.</td></tr>
-                <tr><td><a href="../Controllers/WeatherForecastController.cs">Controllers/WeatherForecastController.cs</a></td><td>נקודת הקצה לדוגמת תחזית מזג האוויר.</td></tr>
-                <tr><td><a href="../Models/IceCream.cs">Models/IceCream.cs</a></td><td>מודל של טעם: מזהה, שם וסימון ללא חלב.</td></tr>
-                <tr><td><a href="../Models/WeatherForecast.cs">Models/WeatherForecast.cs</a></td><td>מבנה הנתונים של תחזית מזג האוויר, כולל המרה לפרנהייט.</td></tr>
-                <tr><td><a href="../Interfaces/IIceCreamService.cs">Interfaces/IIceCreamService.cs</a></td><td>חוזה הפעולות שה-Controller מבקש משירות התפריט.</td></tr>
-                <tr><td><a href="../Services/IceCreamService.cs">Services/IceCreamService.cs</a></td><td>טעינה ושמירה של התפריט לקובץ JSON ופעולות על הרשימה.</td></tr>
-                <tr><td><a href="../Data/icecream.json">Data/icecream.json</a></td><td>קובץ הנתונים הפעיל בזמן ריצה.</td></tr>
-                <tr><td><a href="../icecream.json">icecream.json</a></td><td>עותק נוסף של תפריט הפתיחה. השירות אינו קורא ממנו או מעדכן אותו.</td></tr>
-                <tr><td><a href="../Middleware/ShopClosedMiddleware.cs">Middleware/ShopClosedMiddleware.cs</a></td><td>עצירת בקשות עם HTTP 503 כשההגדרה <code>ShopClosed</code> מופעלת.</td></tr>
-                <tr><td><a href="./index.html">wwwroot/index.html</a></td><td>מבנה דף ניהול התפריט.</td></tr>
-                <tr><td><a href="./css/site.css">wwwroot/css/site.css</a></td><td>עיצוב רספונסיבי לדף.</td></tr>
-                <tr><td><a href="./js/site.js">wwwroot/js/site.js</a></td><td>שליחת בקשות API, הצגת טעמים וניהול הטפסים בדפדפן.</td></tr>
-                <tr><td><a href="../appsettings.json">appsettings.json</a></td><td>רמות לוג, Hosts והגדרת פתיחה/סגירה.</td></tr>
-                <tr><td><a href="../appsettings.Development.json">appsettings.Development.json</a></td><td>הגדרות לוג לסביבת פיתוח.</td></tr>
-                <tr><td><a href="../Properties/launchSettings.json">Properties/launchSettings.json</a></td><td>כתובות ופרופיל הרצה מקומי שפותח Swagger.</td></tr>
-                <tr><td><a href="../.gitignore">.gitignore</a></td><td>התעלמות מקובצי build שנוצרים בתיקיות bin ו-obj.</td></tr>
-            </tbody>
-        </table>
-    </section>
+  <!-- 1 -->
+  <section class="card" id="s1">
+    <h2><span class="num">1</span> הסבר כללי — מה זה בכלל</h2>
+    <p>הפרויקט הזה הוא <strong>שרת אינטרנט קטן</strong> (ASP.NET Core) שמנהל <strong>תפריט גלידות</strong>. הוא עושה שלושה דברים:</p>
+    <ol>
+      <li><strong>שומר נתונים</strong> — הטעמים נמצאים בקובץ <code>Data/icecream.json</code>.</li>
+      <li><strong>מאפשר לקרוא ולשנות</strong> — דרך כתובות אינטרנט (API): לקבל את כל הטעמים, להוסיף, לערוך, למחוק.</li>
+      <li><strong>מציג דף אינטרנט</strong> — ב-<code>wwwroot</code> יש דף שמראה את הטעמים ומאפשר לנהל אותם.</li>
+    </ol>
 
-    <section aria-labelledby="endpoints">
-        <h2 id="endpoints">נקודות קצה</h2>
-        <div class="card">
-            <table>
-                <thead><tr><th>שיטה ונתיב</th><th>פעולה ותוצאה</th></tr></thead>
-                <tbody>
-                    <tr><td><code>GET /IceCream</code></td><td>מחזיר את כל הטעמים.</td></tr>
-                    <tr><td><code>GET /IceCream/{id}</code></td><td>מחזיר טעם בודד או 404 אם אינו קיים.</td></tr>
-                    <tr><td><code>POST /IceCream</code></td><td>מוסיף טעם ומחזיר 201 עם כתובת הפריט החדש.</td></tr>
-                    <tr><td><code>PUT /IceCream/{id}</code></td><td>מעדכן טעם. מחזיר 400 אם מזהה הנתיב והגוף שונים, 404 אם לא נמצא, או 204 בהצלחה.</td></tr>
-                    <tr><td><code>DELETE /IceCream/{id}</code></td><td>מוחק טעם. מחזיר 404 אם לא נמצא או 204 בהצלחה.</td></tr>
-                    <tr><td><code>GET /WeatherForecast</code></td><td>מחזיר חמש תחזיות לדוגמה עם תאריך, טמפרטורה, פרנהייט וסיכום.</td></tr>
-                </tbody>
-            </table>
-            <h3>דוגמת גוף להוספת טעם</h3>
-            <pre><code>{
-  "name": "Pistachio",
-  "isDairyFree": false
-}</code></pre>
-            <p>
-                השרת מקצה את ה-ID. השם מסומן כ-Required. ה-UI משתמש בנתיב
-                <code>/icecream</code>; ASP.NET Core מנתב אותו לאותה פעולה.
-            </p>
-        </div>
-    </section>
+    <h3>מה זה "API"?</h3>
+    <p>API זה דרך לדבר עם השרת דרך האינטרנט. כל כתובת (URL) עושה פעולה אחרת:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>פעולה</th><th>כתובת</th><th>מה עושה</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET</code></td><td><code>/icecream</code></td><td>מחזיר את כל הטעמים</td></tr>
+          <tr><td><code>GET</code></td><td><code>/icecream/1</code></td><td>מחזיר טעם אחד לפי ID</td></tr>
+          <tr><td><code>POST</code></td><td><code>/icecream</code></td><td>מוסיף טעם חדש</td></tr>
+          <tr><td><code>PUT</code></td><td><code>/icecream/1</code></td><td>מעדכן טעם קיים</td></tr>
+          <tr><td><code>DELETE</code></td><td><code>/icecream/1</code></td><td>מוחק טעם</td></tr>
+          <tr><td><code>POST</code></td><td><code>/login</code></td><td>מתחבר ומקבל טוקן</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <section aria-labelledby="configuration">
-        <h2 id="configuration">נתונים והגדרות</h2>
-        <div class="card">
-            <ul>
-                <li><code>IceCreamService</code> קורא את <code>Data/icecream.json</code> בעת יצירת השירות.</li>
-                <li>כל הוספה, עדכון ומחיקה נכתבים חזרה לאותו קובץ.</li>
-                <li>השירות רשום כ-Singleton; רשימת הטעמים נשארת בזיכרון כל עוד התהליך רץ.</li>
-                <li><code>ShopClosed=false</code> מאפשר את הבקשות; <code>true</code> מחזיר 503 וטקסט הסבר.</li>
-                <li>אפשר להגדיר <code>ShopClosed</code> גם כמשתנה סביבה <code>ShopClosed=true</code>; הגדרת סביבה גוברת על JSON.</li>
-                <li>לשחזור תפריט הפתיחה, יש להחליף את <code>Data/icecream.json</code> בתוכן העותק <code>icecream.json</code>. פעולה זו תחליף את הנתונים הפעילים.</li>
-            </ul>
-            <p class="notice">
-                JSON הוא אחסון לימודי פשוט, לא מסד נתונים. עריכה מקבילה, תהליך שרת נוסף או כיבוי בזמן כתיבה
-                עלולים ליצור אובדן נתונים או קובץ חלקי.
-            </p>
-        </div>
-    </section>
+    <h3>מה זה "טוקן" (JWT)?</h3>
+    <p>טוקן זה כמו <strong>כרטיס כניסה</strong>. אחרי שמתחברים, השרת נותן לך מחרוזת ארוכה (JWT). בכל בקשה אחרת את שולחת את הכרטיס הזה, והשרת בודק שהוא אמיתי — ואז נותן לך גישה.</p>
+    <p>בלי טוקן — השרת עונה <code>401</code> (לא מורשה). עם טוקן — <code>200</code> (הצלחה).</p>
 
-    <section aria-labelledby="changes">
-        <h2 id="changes">מה בדיוק נוצר ושונה</h2>
-        <div class="card">
-            <ol>
-                <li>נוצר פרויקט <code>IceCreamShop</code> נפרד בתוך תיקיית <code>dot-net</code>, עם חלוקה ל-Controllers, Models, Services, Interfaces, Middleware, Data ו-<code>wwwroot</code>.</li>
-                <li>הותאם מודל החנות: פריט Pizza הפך לטעם IceCream, והשדה GlutenFree הפך ל-IsDairyFree.</li>
-                <li>נבנה API CRUD ו-UI סטטי שמתחבר אליו; הוספתי בדיקות תגובת HTTP והצגת שגיאות בצד הדפדפן.</li>
-                <li>הוספתי middleware בשם ShopClosed, שמחזיר 503 לפני הטיפול בדף וב-API כשהחנות סגורה.</li>
-                <li>נשמרה דוגמת Weather Forecast כ-Controller ומודל. נשמר מבנה Controllers/Routes של הדוגמה; תאריך הדוגמה הוא DateOnly והערכים נוצרים באמצעות Random.Shared.</li>
-                <li>הפרויקט הוגדר ל-<code>net10.0</code> כי בסביבת ההרצה היה מותקן .NET 10 בלבד, ללא runtime של .NET 8.</li>
-                <li>גרסת Swashbuckle עודכנה ל-<code>10.3.1</code> לאחר שגרסה קודמת הביאה תלות Microsoft.OpenApi עם התראת אבטחה. סריקת החבילות לאחר העדכון לא מצאה חבילות פגיעות.</li>
-                <li>נוסף README באנגלית עם הוראות הפעלה, API ומפת הקבצים; דף HTML זה מוסיף תיעוד וסקירה בעברית.</li>
-            </ol>
-            <p class="muted">
-                זו התאמה של הדוגמה ולא העתקה מילולית של כל קובצי המורה: שם הפרויקט, שדות הנתונים,
-                גרסת .NET, חבילת Swagger וממשק המשתמש הותאמו.
-            </p>
-        </div>
-    </section>
+    <h3>מה זה "משתמש" (User)?</h3>
+    <p>בפרויקט יש מודל <code>User</code> עם <code>Id</code>, <code>Username</code>, <code>Password</code>. כרגע יש <strong>משתמש אחד קבוע</strong> (<code>test</code>) — אין מערכת הרשמה. כל טעם גלידה משויך ל-<code>UserId</code> — כך שכל משתמש רואה רק את הטעמים שלו.</p>
+  </section>
 
-    <section aria-labelledby="gaps">
-        <h2 id="gaps">מה חסר / מה כדאי להשלים</h2>
-        <div class="card">
-            <table>
-                <thead><tr><th>עדיפות</th><th>חסר או מגבלה</th><th>משמעות והשלמה אפשרית</th></tr></thead>
-                <tbody>
-                    <tr>
-                        <td><span class="tag">חשוב עכשיו</span></td>
-                        <td>אין בדיקות אוטומטיות בפרויקט.</td>
-                        <td>בדיקות ידניות עברו, אך אין בדיקות שחוזרות אוטומטית אחרי שינוי. להוסיף פרויקט בדיקות עם בדיקות Controller/Service ובדיקת API.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">חשוב עכשיו</span></td>
-                        <td>שני קובצי JSON שונים משמשים למטרות דומות.</td>
-                        <td>השירות משתמש רק ב-<code>Data/icecream.json</code>; העותק בשורש עלול להטעות. מומלץ לבחור מקור אמת יחיד ולתעד או להסיר את הכפילות.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">חשוב עכשיו</span></td>
-                        <td>קובץ הנתונים הפעיל שונה מתפריט הפתיחה.</td>
-                        <td>בבדיקה נמצאו שלושה פריטים פעילים לעומת ארבעה בקובץ השורש. כדאי להחליט אם זו עריכה מכוונת; לא שוחזר אוטומטית כדי לא לדרוס נתונים.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">לפי דרישת החנות</span></td>
-                        <td>מודל מוצר מצומצם.</td>
-                        <td>יש רק שם וסימון Dairy-Free. חנות אמיתית עשויה להזדקק למחיר, תיאור, גדלים, אלרגנים, רכיבים, מלאי וזמינות.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">לפי דרישת החנות</span></td>
-                        <td>אין הזמנות או סל קניות.</td>
-                        <td>הפרויקט מנהל קטלוג טעמים בלבד; אין לקוחות, עגלת קניות, הזמנה, תשלום או מעקב משלוח.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">לפני שימוש אמיתי</span></td>
-                        <td>אין בסיס נתונים או מנגנון כתיבה בטוח במקביל.</td>
-                        <td>קובץ JSON מתאים ללימוד. לשרת אמיתי מומלץ מסד נתונים, ולכל הפחות הגנה מפני עדכונים מקבילים ושמירה אטומית.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">לפני שימוש אמיתי</span></td>
-                        <td>אין אימות משתמשים והרשאות.</td>
-                        <td>כל מי שמגיע ל-API יכול לנסות להוסיף, לערוך ולמחוק טעמים. יש להגדיר הרשאות לממשק ניהול לפני פריסה.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">לפני שימוש אמיתי</span></td>
-                        <td>אימות קלט מוגבל.</td>
-                        <td><code>[Required]</code> דורש שם, אך אין הגבלת אורך, נירמול/trim בצד השרת או כללי תחום למאפיינים.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">שיפור</span></td>
-                        <td>אין טיפול שגיאות API אחיד או לוג תפעולי ייעודי.</td>
-                        <td>שגיאת קובץ/IO עלולה להפוך לתשובת שגיאת שרת כללית. אפשר להוסיף middleware לטיפול בחריגות, Problem Details ולוגים מתאימים.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">שיפור</span></td>
-                        <td>אין מדיניות CORS, פריסה או תצורת Production מתועדת.</td>
-                        <td>באתר סטטי מאותו host אין צורך ב-CORS; אם ה-UI יופרד או תתווסף פריסה, יש להגדיר מקור, HTTPS, Secrets ותהליך פרסום בהתאם.</td>
-                    </tr>
-                    <tr>
-                        <td><span class="tag">שיפור תיעוד</span></td>
-                        <td>אין תיעוד API מורחב של דוגמאות/שגיאות או מדריך בדיקות אוטומטי.</td>
-                        <td>Swagger קיים ומציג את הפעולות, אך כדאי לתעד דוגמאות, קודי שגיאה, כללי קלט ותהליך בדיקות.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
+  <!-- 2 -->
+  <section class="card" id="s2">
+    <h2><span class="num">2</span> הסיפור של הפרויקט — מה קרה</h2>
+    <p>הפרויקט התחיל פשוט: Controller → Service → JSON. אחר כך הוספנו <strong>אימות</strong> (JWT) ו<strong>הרשאות</strong> (רק מחוברים יכולים לגשת), כדי להתאים לפרויקט הפיצה (<code>KsPizza-auth</code>).</p>
 
-    <section aria-labelledby="verification">
-        <h2 id="verification">מה אומת בסקירה</h2>
-        <div class="card">
-            <ul>
-                <li><code>dotnet build</code> לפרויקט הסתיים בהצלחה, 0 שגיאות ו-0 אזהרות לאחר עדכון החבילה.</li>
-                <li>בדיקת חבילות NuGet לא הציגה חבילות פגיעות במקורות שהוגדרו.</li>
-                <li>בבדיקת HTTP הנוכחית התקבלו 200 עבור <code>/</code>, <code>/swagger/index.html</code>, <code>/WeatherForecast</code> ו-<code>/IceCream</code>.</li>
-                <li>בבדיקות קודמות נבדקו הוספה, עדכון, מחיקה, 404 לפריט שנמחק ו-503 כשהחנות סגורה.</li>
-                <li>אין בפרויקט כרגע בדיקות אוטומטיות שמבצעות את התרחישים האלה בעצמן.</li>
-            </ul>
-        </div>
-    </section>
+    <h3>לפני — שלב 1</h3>
+    <div class="flow">
+      <span class="step">Controller</span><span class="arrow">←</span>
+      <span class="step">IceCreamService</span><span class="arrow">←</span>
+      <span class="step">JSON</span>
+    </div>
+    <p>הכל היה בשכבה אחת: השירות גם קרא את הקובץ, גם שמר, וגם עשה לוגיקה. אין אימות — כל אחד יכול להוסיף/למחוק.</p>
 
-    <section aria-labelledby="source-docs">
-        <h2 id="source-docs">מסמכי הפרויקט</h2>
-        <div class="card">
-            <ul>
-                <li><a href="../README.md">README.md</a> — מדריך הפעלה טכני באנגלית.</li>
-                <li><a href="./PROJECT-DOCUMENTATION.html">PROJECT-DOCUMENTATION.html</a> — המסמך הזה, בעברית.</li>
-            </ul>
-            <p class="notice">
-                הערת מצב Git מחוץ לתיקיית הפרויקט: <code>dot-net/README.md</code> מסומן כרגע כקובץ שנמחק.
-                המחיקה כבר הופיעה במצב המאגר בזמן תחילת הסקירה; לא שיניתי ולא שחזרתי את הקובץ הזה.
-            </p>
-            <p class="muted small">
-                קישור למסמך HTML זה: <code>PROJECT-DOCUMENTATION.html</code> בתוך תיקיית IceCreamShop.
-                אפשר לפתוח אותו בדפדפן באמצעות פתיחת הקובץ או דרך האתר בכתובת
-                <code>/PROJECT-DOCUMENTATION.html</code> בזמן שהאפליקציה פועלת.
-            </p>
-        </div>
-    </section>
+    <h3>אחרי — שלב 2</h3>
+    <div class="flow">
+      <span class="step accent">Controller</span><span class="arrow">←</span>
+      <span class="step accent">IceCreamService</span><span class="arrow">←</span>
+      <span class="step accent">IceCreamRepository</span><span class="arrow">←</span>
+      <span class="step accent">JSON</span>
+    </div>
+    <p>הפרדנו לשכבות: <strong>Repository</strong> (רק קורא/כותב קובץ), <strong>Service</strong> (לוגיקה: מי רואה מה), <strong>Controller</strong> (HTTP). הוספנו JWT, <code>[Authorize]</code>, ו-<code>UserId</code> לכל טעם.</p>
 
-    <footer>
-        <p>המסמך מתאר את מצב קובצי המקור בזמן הסקירה. תכונות שמופיעות תחת "כדאי להשלים" הן המלצות — הן לא נוספו לפרויקט כחלק מהתיעוד הזה.</p>
-    </footer>
-</main>
+    <h3>מה נשמר מהגלידה</h3>
+    <ul>
+      <li><strong>ShopClosedMiddleware</strong> — מתג לסגירת החנות (מחזיר 503).</li>
+      <li><strong>ErrorHandlingMiddleware</strong> — מחזיר JSON מסודר על שגיאות.</li>
+      <li><strong>WeatherForecastController</strong> — דוגמה שנשארה.</li>
+      <li><strong>[Required]</strong> על שם הטעם — בדיקת תקינות.</li>
+      <li><strong>העיצוב היפה</strong> של הדף.</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="s3">
+    <h2><span class="num">3</span> השגיאה שתוקנה</h2>
+    <p>כשניסית להתחבר עם שם משתמש וסיסמה — קיבלת שגיאה. הסיבה:</p>
+    <div class="warn">
+      <strong>השרת מחזיר את הטוקן כטקסט רגיל</strong> (ללא מרכאות), אבל הקוד בדף קרא לו <code>response.json()</code> — שדורש JSON חוקי (מחרוזת עם מרכאות). לכן <code>response.json()</code> זרק שגיאה.
+    </div>
+    <p>הנה מה שהשרת מחזיר בפועל:</p>
+    <pre><span class="c">// השרת מחזיר (text/plain):</span>
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6IjExMjM1ODEzIi...
+
+<span class="c">// אבל JSON.parse() מצפה למשהו כזה:</span>
+<span class="s">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>
+
+<span class="c">// לכן: JSON.parse(body) → ❌ Unexpected token 'e'</span></pre>
+
+    <h3>התיקון</h3>
+    <p>בקובץ <code>wwwroot/js/site.js</code> שינינו את הקריאה:</p>
+    <pre><span class="c">// לפני:</span>
+<span class="k">const</span> token = <span class="k">await</span> response.json();   <span class="c">// ❌ נכשל</span>
+
+<span class="c">// אחרי:</span>
+<span class="k">const</span> raw = <span class="k">await</span> response.text();      <span class="c">// ✅ קורא כטקסט</span>
+<span class="k">const</span> token = raw.trim().replace(<span class="s">/^"|"$/g</span>, <span class="s">''</span>); <span class="c">// מסיר מרכאות אם יש</span></pre>
+    <div class="success">
+      <strong>עכשיו זה עובד:</strong> התחברות מחזירה 200, הטוקן נשמר, ו-<code>GET /icecream</code> מחזיר את 3 הטעמים.
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="s4">
+    <h2><span class="num">4</span> איך זה עובד — זרימת הבקשה</h2>
+    <p>כשאת לוחצת "התחברות" בדף, קורה הסדר הזה:</p>
+    <ol class="steps">
+      <li><strong>הדף שולח</strong> <code>POST /login</code> עם שם משתמש וסיסמה.</li>
+      <li><strong>LoginController</strong> בודק את הסיסמה. אם נכונה — יוצר JWT ומחזיר אותו.</li>
+      <li><strong>הדף שומר</strong> את הטוקן ב-<code>localStorage</code>.</li>
+      <li><strong>הדף קורא</strong> <code>GET /icecream</code> עם header <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+      <li><strong>השרת מאמת</strong> את הטוקן (JWT middleware). אם תקף — ממשיך.</li>
+      <li><strong>ActiveUserService</strong> קורא את ה-claim <code>"Id"</code> מהטוקן — מזהה מי המשתמש.</li>
+      <li><strong>IceCreamService</strong> מסנן את הטעמים לפי <code>UserId</code> ומחזיר אותם.</li>
+      <li><strong>הדף מציג</strong> את הטעמים על המסך.</li>
+    </ol>
+    <div class="note">
+      <strong>חשוב:</strong> אם הטוקן חסר או פג תוקף — השרת מחזיר <code>401</code>, והדף מחזיר אותך למסך ההתחברות.
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="s5">
+    <h2><span class="num">5</span> כל קובץ והקוד שלו</h2>
+
+    <h3>📁 תיקיית Models — צורת הנתונים</h3>
+
+    <div class="file-block">
+      <div class="file-name">Models/IceCream.cs</div>
+      <div class="file-desc">הטעם של הגלידה. כל שדה כאן הופך לשדה ב-JSON.</div>
+      <pre><span class="k">public class</span> IceCream
+{
+    <span class="k">public int</span> UserId { <span class="k">get</span>; <span class="k">set</span>; }      <span class="c">// למי שייך הטעם</span>
+    <span class="k">public int</span> Id { <span class="k">get</span>; <span class="k">set</span>; }          <span class="c">// מזהה ייחודי</span>
+    [Required]
+    <span class="k">public string</span> Name { <span class="k">get</span>; <span class="k">set</span>; } = <span class="s">string.Empty</span>; <span class="c">// שם הטעם (חובה)</span>
+    <span class="k">public bool</span> IsDairyFree { <span class="k">get</span>; <span class="k">set</span>; } <span class="c">// ללא חלב?</span>
+}</pre>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Models/User.cs</div>
+      <div class="file-desc">משתמש — נדרש להתחברות.</div>
+      <pre><span class="k">public class</span> User
+{
+    <span class="k">public int</span> Id { <span class="k">get</span>; <span class="k">set</span>; }
+    <span class="k">public string</span> Username { <span class="k">get</span>; <span class="k">set</span>; } = <span class="s">string.Empty</span>;
+    <span class="k">public string</span> Password { <span class="k">get</span>; <span class="k">set</span>; } = <span class="s">string.Empty</span>;
+}</pre>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Models/WeatherForecast.cs</div>
+      <div class="file-desc">דוגמה שנשארה מהתבנית — לא קשור לגלידה.</div>
+    </div>
+
+    <h3>📁 תיקיית Interfaces — החוזים</h3>
+    <p>Interface זה "חוזה" — מגדיר <strong>מה</strong> מישהו יודע לעשות, בלי לומר <strong>איך</strong>. כך ה-Controller לא תלוי במימוש הספציפי.</p>
+
+    <div class="file-block">
+      <div class="file-name">Interfaces/IIceCreamRepository.cs</div>
+      <div class="file-desc">מה שכבת האחסון יודעת לעשות (קריאה/כתיבה של JSON).</div>
+      <pre><span class="k">public interface</span> IIceCreamRepository
+{
+    List&lt;IceCream&gt; GetAll();
+    IceCream? Get(<span class="k">int</span> id);
+    <span class="k">void</span> Add(IceCream iceCream);
+    <span class="k">void</span> Delete(<span class="k">int</span> id);
+    <span class="k">void</span> Update(IceCream iceCream);
+    <span class="k">int</span> Count { <span class="k">get</span>; }
+}</pre>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Interfaces/IIceCreamService.cs</div>
+      <div class="file-desc">מה שכבת הלוגיקה יודעת לעשות — זהה במתודות.</div>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Interfaces/IActiveUser.cs</div>
+      <div class="file-desc">מספק את המשתמש המחובר כרגע.</div>
+      <pre><span class="k">public interface</span> IActiveUser
+{
+    User? ActiveUser { <span class="k">get</span>; }
+}</pre>
+    </div>
+
+    <h3>📁 תיקיית Services — הלב של הלוגיקה</h3>
+
+    <div class="file-block">
+      <div class="file-name">Services/IceCreamRepository.cs</div>
+      <div class="file-desc"><strong>רק</strong> קורא וכותב את הקובץ. טוען את ה-JSON לזיכרון פעם אחת, ושומר אחרי כל שינוי.</div>
+      <pre><span class="k">public class</span> IceCreamRepository : IIceCreamRepository
+{
+    <span class="k">private readonly</span> List&lt;IceCream&gt; _iceCreams;
+    <span class="k">private readonly string</span> _filePath;
+
+    <span class="k">public</span> IceCreamRepository(IWebHostEnvironment webHost)
+    {
+        _filePath = Path.Combine(webHost.ContentRootPath, <span class="s">"Data"</span>, <span class="s">"icecream.json"</span>);
+        <span class="k">using var</span> jsonFile = File.OpenText(_filePath);
+        _iceCreams = JsonSerializer.Deserialize&lt;List&lt;IceCream&gt;&gt;(jsonFile.ReadToEnd(), ...)
+            ?? <span class="k">throw new</span> InvalidDataException(...);
+    }
+
+    <span class="k">public</span> List&lt;IceCream&gt; GetAll() =&gt; _iceCreams;
+    <span class="k">public</span> IceCream? Get(<span class="k">int</span> id) =&gt; _iceCreams.FirstOrDefault(x =&gt; x.Id == id);
+
+    <span class="k">public void</span> Add(IceCream iceCream)
+    {
+        iceCream.Id = _iceCreams.Count == 0 ? 1 : _iceCreams.Max(x =&gt; x.Id) + 1;
+        _iceCreams.Add(iceCream);
+        SaveToFile();
+    }
+    <span class="c">// ... Delete, Update, SaveToFile ...</span>
+}</pre>
+      <p><strong>למה זה צריך את זה?</strong> כדי להפריד בין "איך שומרים" (קובץ JSON) לבין "מה מותר" (לוגיקה). אם בעתיד נעבור למסד נתונים — רק הקובץ הזה משתנה.</p>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Services/IceCreamService.cs</div>
+      <div class="file-desc"><strong>הלוגיקה העסקית</strong> — מסנן לפי משתמש, בודק בעלות, מצמיד <code>UserId</code>.</div>
+      <pre><span class="k">public class</span> IceCreamService : IIceCreamService
+{
+    <span class="k">private readonly</span> IIceCreamRepository _repository;
+    <span class="k">private readonly int</span> _activeUserId;
+
+    <span class="k">public</span> IceCreamService(IIceCreamRepository repository, IActiveUser activeUser)
+    {
+        _repository = repository;
+        _activeUserId = activeUser.ActiveUser?.Id
+            ?? <span class="k">throw new</span> InvalidOperationException(<span class="s">"Active user is required"</span>);
+    }
+
+    <span class="k">public</span> List&lt;IceCream&gt; GetAll() =&gt;
+        _repository.GetAll().Where(x =&gt; x.UserId == _activeUserId).ToList();
+
+    <span class="k">public</span> IceCream? Get(<span class="k">int</span> id)
+    {
+        <span class="k">var</span> iceCream = _repository.Get(id);
+        <span class="k">return</span> iceCream?.UserId == _activeUserId ? iceCream : <span class="k">null</span>;
+    }
+
+    <span class="k">public void</span> Add(IceCream iceCream)
+    {
+        iceCream.UserId = _activeUserId;   <span class="c">// מצמיד את המשתמש</span>
+        _repository.Add(iceCream);
+    }
+    <span class="c">// ... Delete, Update — בודקים בעלות ...</span>
+}</pre>
+      <p><strong>למה זה צריך את זה?</strong> זה מה שמונע ממשתמש אחד לראות או למחוק את הטעמים של אחר. כל מתודה בודקת <code>UserId</code>.</p>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Services/IceCreamTokenService.cs</div>
+      <div class="file-desc">יוצר, חותם ומאמת את ה-JWT.</div>
+      <pre><span class="k">public static class</span> IceCreamTokenService
+{
+    <span class="k">private static readonly</span> SymmetricSecurityKey Key = <span class="k">new</span>(
+        Encoding.UTF8.GetBytes(<span class="s">"B7nLp3ZqVr6Ty0WxCs2DfGh8JkLm4NpQrSt9UvXy"</span>));
+    <span class="k">private static readonly string</span> Issuer = <span class="s">"https://icecream-demo.com"</span>;
+
+    <span class="k">public static</span> SecurityToken GetToken(List&lt;Claim&gt; claims) =&gt;
+        <span class="k">new</span> JwtSecurityToken(Issuer, Issuer, claims,
+            expires: DateTime.Now.AddDays(30.0),
+            signingCredentials: <span class="k">new</span> SigningCredentials(Key, SecurityAlgorithms.HmacSha256));
+
+    <span class="k">public static</span> TokenValidationParameters GetTokenValidationParameters() =&gt; <span class="k">new</span>()
+    {
+        ValidIssuer = Issuer, ValidAudience = Issuer,
+        IssuerSigningKey = Key, ClockSkew = TimeSpan.Zero
+    };
+
+    <span class="k">public static string</span> WriteToken(SecurityToken token) =&gt;
+        <span class="k">new</span> JwtSecurityTokenHandler().WriteToken(token);
+}</pre>
+      <p><strong>למה זה צריך את זה?</strong> ה-JWT נחתם במפתח סודי. השרת יודע לבדוק שהטוקן לא זויף. תוקף: 30 יום.</p>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Services/ActiveUserService.cs</div>
+      <div class="file-desc">קורא את ה-claim <code>"Id"</code> מהטוקן ומחזיר את המשתמש המחובר.</div>
+      <pre><span class="k">public class</span> ActiveUserService : IActiveUser
+{
+    <span class="k">public</span> User? ActiveUser { <span class="k">get</span>; }
+
+    <span class="k">public</span> ActiveUserService(IHttpContextAccessor context)
+    {
+        <span class="k">var</span> userId = context?.HttpContext?.User?.FindFirst(<span class="s">"Id"</span>);
+        <span class="k">if</span> (userId != <span class="k">null</span>)
+            ActiveUser = <span class="k">new</span> User { Id = <span class="k">int</span>.Parse(userId.Value), Username = <span class="s">"test"</span> };
+    }
+}</pre>
+      <p><strong>למה זה צריך את זה?</strong> אחרי שה-JWT אומת, ה-claims שלו נמצאים ב-<code>HttpContext.User</code>. השירות הזה קורא מהם את ה-ID — וכך ה-Service יודע למי שייכים הטעמים.</p>
+    </div>
+
+    <h3>📁 תיקיית Controllers — הדלתות של השרת</h3>
+
+    <div class="file-block">
+      <div class="file-name">Controllers/LoginController.cs</div>
+      <div class="file-desc">נקודת הכניסה להתחברות.</div>
+      <pre>[ApiController]
+[Route(<span class="s">"[controller]"</span>)]
+<span class="k">public class</span> LoginController : ControllerBase
+{
+    [HttpPost]
+    <span class="k">public</span> ActionResult&lt;<span class="k">string</span>&gt; Login(User user)
+    {
+        <span class="k">var</span> dt = DateTime.Now;
+        <span class="k">if</span> (user.Username != <span class="s">"test"</span> || user.Password != $<span class="s">"t{dt.Year}#{dt.Day}!"</span>)
+            <span class="k">return</span> Unauthorized();
+
+        <span class="k">var</span> claims = <span class="k">new</span> List&lt;Claim&gt; { <span class="k">new</span> Claim(<span class="s">"Id"</span>, <span class="s">"11235813"</span>) };
+        <span class="k">var</span> token = IceCreamTokenService.GetToken(claims);
+        <span class="k">return new</span> OkObjectResult(IceCreamTokenService.WriteToken(token));
+    }
+}</pre>
+      <p><strong>למה זה צריך את זה?</strong> בודק סיסמה, יוצר טוקן עם ה-ID של המשתמש, ומחזיר אותו. ה-claim נקרא <code>"Id"</code> (אות גדולה) — תואם ל-<code>FindFirst("Id")</code> ב-<code>ActiveUserService</code>.</p>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Controllers/IceCreamController.cs</div>
+      <div class="file-desc">כל ה-CRUD על הטעמים. <code>[Authorize]</code> על הקלאס — כל בקשה חייבת טוקן.</div>
+      <pre>[ApiController]
+[Route(<span class="s">"[controller]"</span>)]
+[Authorize]                       <span class="c">// ← דורש טוקן</span>
+<span class="k">public class</span> IceCreamController : ControllerBase
+{
+    <span class="k">private readonly</span> IIceCreamService _iceCreamService;
+    <span class="k">public</span> IceCreamController(IIceCreamService iceCreamService) =&gt; _iceCreamService = iceCreamService;
+
+    [HttpGet]
+    <span class="k">public</span> ActionResult&lt;List&lt;IceCream&gt;&gt; GetAll() =&gt; _iceCreamService.GetAll();
+
+    [HttpGet(<span class="s">"{id:int}"</span>)]
+    <span class="k">public</span> ActionResult&lt;IceCream&gt; Get(<span class="k">int</span> id) { ... }
+
+    [HttpPost]
+    <span class="k">public</span> IActionResult Create(IceCream iceCream)
+    {
+        _iceCreamService.Add(iceCream);
+        <span class="k">return</span> CreatedAtAction(<span class="k">nameof</span>(Create), <span class="k">new</span> { id = iceCream.Id }, iceCream);
+    }
+
+    [HttpPut(<span class="s">"{id:int}"</span>)]
+    <span class="k">public</span> IActionResult Update(<span class="k">int</span> id, IceCream iceCream) { ... }
+
+    [HttpDelete(<span class="s">"{id:int}"</span>)]
+    <span class="k">public</span> IActionResult Delete(<span class="k">int</span> id)
+    {
+        <span class="k">if</span> (_iceCreamService.Get(id) <span class="k">is null</span>) <span class="k">return</span> NotFound();
+        _iceCreamService.Delete(id);
+        <span class="k">return</span> Content(_iceCreamService.Count.ToString());
+    }
+}</pre>
+      <p><strong>למה זה צריך את זה?</strong> ה-Controller הוא "הדלת". הוא לא עושה לוגיקה — הוא רק מעביר ל-Service ומחזיר תשובה HTTP.</p>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Controllers/WeatherForecastController.cs</div>
+      <div class="file-desc">דוגמה שנשארה מהתבנית — מחזיר 5 תחזיות דמה.</div>
+    </div>
+
+    <h3>📁 תיקיית Middleware — תחנות בדרך</h3>
+
+    <div class="file-block">
+      <div class="file-name">Middleware/ShopClosedMiddleware.cs</div>
+      <div class="file-desc">אם <code>ShopClosed</code> ב-<code>appsettings.json</code> הוא <code>true</code> — מחזיר 503 לכל בקשה.</div>
+      <pre><span class="k">if</span> (configuration.GetValue&lt;<span class="k">bool</span>&gt;(<span class="s">"ShopClosed"</span>))
+{
+    context.Response.StatusCode = 503;
+    <span class="k">await</span> context.Response.WriteAsync(<span class="s">"The ice cream shop is closed..."</span>);
+    <span class="k">return</span>;   <span class="c">// עוצר — לא ממשיך</span>
+}
+<span class="k">await</span> _next(context);  <span class="c">// ממשיך לתחנה הבאה</span></pre>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">Middleware/ErrorHandlingMiddleware.cs</div>
+      <div class="file-desc">תופס חריגות לא-מטופלות ומחזיר JSON מסודר עם 500.</div>
+      <pre><span class="k">try</span> { <span class="k">await</span> _next(context); }
+<span class="k">catch</span> (Exception ex)
+{
+    _logger.LogError(ex, <span class="s">"An unhandled exception occurred..."</span>);
+    <span class="c">// מחזיר: { "error": "...", "status": 500 }</span>
+}</pre>
+    </div>
+
+    <h3>📁 קובץ ההפעלה — Program.cs</h3>
+
+    <div class="file-block">
+      <div class="file-name">Program.cs</div>
+      <div class="file-desc">מרכיב את הכל: רושם שירותים, מגדיר אימות, ובונה את צינור ה-middleware.</div>
+      <pre><span class="c">// 1. אימות JWT</span>
+builder.Services.AddAuthentication(...).AddJwtBearer(cfg =&gt;
+{
+    cfg.RequireHttpsMetadata = <span class="k">false</span>;
+    cfg.TokenValidationParameters = IceCreamTokenService.GetTokenValidationParameters();
+});
+
+<span class="c">// 2. הרשאות — פוליסת Admin</span>
+builder.Services.AddAuthorization(cfg =&gt;
+    cfg.AddPolicy(<span class="s">"Admin"</span>, p =&gt; p.RequireClaim(<span class="s">"type"</span>, <span class="s">"Admin"</span>)));
+
+<span class="c">// 3. HttpContextAccessor — נדרש ל-ActiveUserService</span>
+builder.Services.AddHttpContextAccessor();
+
+<span class="c">// 4. רישום השירותים</span>
+builder.Services.AddIceCream();      <span class="c">// Repository (Singleton) + Service (Scoped)</span>
+builder.Services.AddActiveUser();    <span class="c">// ActiveUser (Scoped)</span>
+
+<span class="c">// 5. צינור הבקשות — הסדר קריטי!</span>
+app.UseErrorHandling();   <span class="c">// תופס שגיאות</span>
+app.UseShopClosed();      <span class="c">// בודק אם החנות סגורה</span>
+app.UseDefaultFiles();    <span class="c">// מחפש index.html</span>
+app.UseStaticFiles();     <span class="c">// מגיש קבצים מ-wwwroot</span>
+app.UseAuthentication();  <span class="c">// ← קורא את הטוקן</span>
+app.UseAuthorization();   <span class="c">// ← בודק הרשאות</span>
+app.MapControllers();     <span class="c">// מפנה ל-Controllers</span></pre>
+      <p><strong>למה הסדר חשוב?</strong> <code>UseAuthentication</code> חייב לבוא <strong>לפני</strong> <code>UseAuthorization</code> — קודם מזהים מי את, אחר כך בודקים מה מותר לך.</p>
+    </div>
+
+    <h3>📁 תיקיית wwwroot — הדף</h3>
+
+    <div class="file-block">
+      <div class="file-name">wwwroot/index.html</div>
+      <div class="file-desc">הדף עצמו. יש שני מסכים: <code>#login-panel</code> (התחברות) ו-<code>#shop-panel</code> (החנות).</div>
+      <pre><span class="c">&lt;!-- מסך התחברות --&gt;</span>
+&lt;section id=<span class="s">"login-panel"</span>&gt;
+  &lt;form id=<span class="s">"login-form"</span>&gt;
+    &lt;input id=<span class="s">"login-username"</span> ...&gt;
+    &lt;input id=<span class="s">"login-password"</span> type=<span class="s">"password"</span> ...&gt;
+    &lt;button type=<span class="s">"submit"</span>&gt;התחברות&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+<span class="c">&lt;!-- מסך החנות (מוסתר עד התחברות) --&gt;</span>
+&lt;div id=<span class="s">"shop-panel"</span> hidden&gt;
+  ... טופס הוספה, עריכה, טבלת טעמים ...
+&lt;/div&gt;</pre>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">wwwroot/js/site.js</div>
+      <div class="file-desc">הלוגיקה של הדף — התחברות, שמירת טוקן, קריאות API.</div>
+      <pre><span class="c">// שומר את הטוקן ב-localStorage</span>
+<span class="k">function</span> saveToken(token) { localStorage.setItem(<span class="s">'icecream-token'</span>, token); }
+
+<span class="c">// מוסיף Authorization לכל בקשה</span>
+<span class="k">function</span> authHeaders(extra = {}) {
+    <span class="k">const</span> token = getToken();
+    <span class="k">return</span> token ? { ...extra, Authorization: <span class="s">`Bearer ${token}`</span> } : extra;
+}
+
+<span class="c">// התחברות — קורא את הטוקן כטקסט (התיקון!)</span>
+<span class="k">async function</span> login(event) {
+    event.preventDefault();
+    <span class="k">const</span> response = <span class="k">await</span> fetch(<span class="s">'/login'</span>, {
+        method: <span class="s">'POST'</span>,
+        headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
+        body: JSON.stringify({ username, password })
+    });
+    <span class="k">if</span> (!response.ok) <span class="k">throw new</span> Error(<span class="s">'שם משתמש או סיסמה שגויים.'</span>);
+
+    <span class="k">const</span> raw = <span class="k">await</span> response.text();              <span class="c">// ← קורא כטקסט</span>
+    <span class="k">const</span> token = raw.trim().replace(<span class="s">/^"|"$/g</span>, <span class="s">''</span>); <span class="c">// ← מסיר מרכאות</span>
+    saveToken(token);
+    showShop();
+}</pre>
+      <p><strong>למה זה צריך את זה?</strong> הדף הוא מה שהמשתמש רואה. הוא שולח בקשות לשרת, שומר את הטוקן, ומציג את התוצאות.</p>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">wwwroot/css/site.css</div>
+      <div class="file-desc">העיצוב — צבעים, כרטיסים, כפתורים, רספונסיבי.</div>
+    </div>
+
+    <h3>📁 תיקיית Data — הנתונים</h3>
+
+    <div class="file-block">
+      <div class="file-name">Data/icecream.json</div>
+      <div class="file-desc">הטעמים עצמם. כל טעם עם <code>UserId</code> — למי הוא שייך.</div>
+      <pre>[
+  {
+    <span class="s">"UserId"</span>: 11235813,
+    <span class="s">"Id"</span>: 1,
+    <span class="s">"Name"</span>: <span class="s">"תות"</span>,
+    <span class="s">"IsDairyFree"</span>: <span class="k">true</span>
+  },
+  ...
+]</pre>
+    </div>
+
+    <h3>📁 קבצי תצורה</h3>
+
+    <div class="file-block">
+      <div class="file-name">appsettings.json</div>
+      <div class="file-desc">הגדרות השרת — כולל <code>ShopClosed</code> (מתג סגירת החנות).</div>
+      <pre>{
+  <span class="s">"Logging"</span>: { ... },
+  <span class="s">"AllowedHosts"</span>: <span class="s">"*"</span>,
+  <span class="s">"ShopClosed"</span>: <span class="k">false</span>
+}</pre>
+    </div>
+
+    <div class="file-block">
+      <div class="file-name">IceCreamShop.csproj</div>
+      <div class="file-desc">הגדרות הפרויקט — גרסת .NET והחבילות.</div>
+      <pre>&lt;Project Sdk=<span class="s">"Microsoft.NET.Sdk.Web"</span>&gt;
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+  &lt;/PropertyGroup&gt;
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=<span class="s">"Microsoft.AspNetCore.Authentication.JwtBearer"</span> Version=<span class="s">"5.0.4"</span> /&gt;
+    &lt;PackageReference Include=<span class="s">"Swashbuckle.AspNetCore"</span> Version=<span class="s">"10.3.1"</span> /&gt;
+  &lt;/ItemGroup&gt;
+&lt;/Project&gt;</pre>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="s6">
+    <h2><span class="num">6</span> איך מפעילים ומתחברים</h2>
+    <ol class="steps">
+      <li>בתיקיית הפרויקט מריצים <code>dotnet run</code></li>
+      <li>פותחים בדפדפן <code>http://localhost:5000/</code></li>
+      <li>במסך ההתחברות מזינים את הפרטים שלמטה</li>
+      <li>אחרי התחברות רואים את 3 הטעמים (תות, בננה, קצפת ווניל) ואפשר להוסיף/לערוך/למחוק</li>
+      <li>Swagger לתיעוד ה-API: <code>http://localhost:5000/swagger</code></li>
+    </ol>
+
+    <div class="password-box">
+      <div>
+        <div class="label">שם משתמש</div>
+        <div class="value">test</div>
+      </div>
+      <div>
+        <div class="label">סיסמה</div>
+        <div class="value">t2026#21!</div>
+      </div>
+      <div class="hint">הסיסמה היא <code>t{שנה}#{יום בחודש}!</code> — מתחלפת בכל יום</div>
+    </div>
+
+    <div class="note">
+      <strong>שימו לב:</strong> הסיסמה משתנה לפי תאריך — <code>t{שנה}#{יום בחודש}!</code>. מחר זה יהיה <code>t2026#22!</code>.
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="s7">
+    <h2><span class="num">7</span> מה נבדק — התוצאות</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>בדיקה</th><th>תוצאה</th><th>סטטוס</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /icecream</code> בלי טוקן</td><td>401</td><td><span class="badge ok">עבר</span></td></tr>
+          <tr><td><code>POST /login</code> עם סיסמה שגויה</td><td>401</td><td><span class="badge ok">עבר</span></td></tr>
+          <tr><td><code>POST /login</code> עם <code>test</code> / <code>t2026#21!</code></td><td>200 + JWT</td><td><span class="badge ok">עבר</span></td></tr>
+          <tr><td><code>GET /icecream</code> עם טוקן</td><td>200 — 3 הטעמים</td><td><span class="badge ok">עבר</span></td></tr>
+          <tr><td><code>POST /icecream</code> עם טוקן</td><td>201 — נוסף <code>id: 4</code></td><td><span class="badge ok">עבר</span></td></tr>
+          <tr><td><code>DELETE /icecream/4</code></td><td>200 — מחזיר <code>3</code></td><td><span class="badge ok">עבר</span></td></tr>
+          <tr><td><code>GET /swagger</code></td><td>200</td><td><span class="badge ok">עבר</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="card" id="s8">
+    <h2><span class="num">8</span> מילון מושגים</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>מושג</th><th>הסבר פשוט</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Controller</strong></td><td>הדלת של השרת — מקבל בקשות HTTP ומחזיר תשובות.</td></tr>
+          <tr><td><strong>Service</strong></td><td>המוח — לוגיקה עסקית (מי רואה מה, מה מותר).</td></tr>
+          <tr><td><strong>Repository</strong></td><td>המחסן — רק קורא וכותב את הקובץ.</td></tr>
+          <tr><td><strong>Model</strong></td><td>צורת הנתון — מה זה "טעם גלידה" (שם, ID, וכו').</td></tr>
+          <tr><td><strong>Interface</strong></td><td>חוזה — מגדיר מה מישהו יודע לעשות, בלי המימוש.</td></tr>
+          <tr><td><strong>Middleware</strong></td><td>תחנה בדרך — בודקת/משנה את הבקשה לפני שהיא מגיעה ל-Controller.</td></tr>
+          <tr><td><strong>DI (Dependency Injection)</strong></td><td>השרת בונה את האובייקטים בשבילך — את רק מבקשת אותם בבנאי.</td></tr>
+          <tr><td><strong>JWT</strong></td><td>כרטיס כניסה חתום — מחרוזת ארוכה שמזהה אותך.</td></tr>
+          <tr><td><strong>Authentication</strong></td><td>מי אתה? (התחברות)</td></tr>
+          <tr><td><strong>Authorization</strong></td><td>מה מותר לך? (הרשאות)</td></tr>
+          <tr><td><strong>Claim</strong></td><td>פיסת מידע בתוך הטוקן — למשל <code>"Id": "11235813"</code>.</td></tr>
+          <tr><td><strong>Singleton / Scoped</strong></td><td>Singleton = מופע אחד לכל השרת. Scoped = מופע חדש לכל בקשה.</td></tr>
+          <tr><td><strong>401 / 403 / 404 / 500</strong></td><td>401 = לא מחובר, 403 = אין הרשאה, 404 = לא נמצא, 500 = שגיאת שרת.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    נבנה עבור פרויקט IceCreamShop · <span id="today"></span>
+  </footer>
+</div>
+<script>
+  document.getElementById('today').textContent = new Date().toLocaleDateString('he-IL');
+</script>
 </body>
 </html>

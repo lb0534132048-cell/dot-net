@@ -1,8 +1,40 @@
 const uri = '/icecream';
+const loginUri = '/login';
+const tokenKey = 'icecream-token';
 let iceCreams = [];
 
-async function request(url, options) {
-    const response = await fetch(url, options);
+// --- token helpers -------------------------------------------------------
+
+function getToken() {
+    return localStorage.getItem(tokenKey);
+}
+
+function saveToken(token) {
+    localStorage.setItem(tokenKey, token);
+}
+
+function clearToken() {
+    localStorage.removeItem(tokenKey);
+}
+
+// Every API call carries the JWT; without it the server answers 401.
+function authHeaders(extra = {}) {
+    const token = getToken();
+    return token ? { ...extra, Authorization: `Bearer ${token}` } : extra;
+}
+
+async function request(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: authHeaders(options.headers)
+    });
+
+    if (response.status === 401) {
+        // Token missing or expired: back to the login screen.
+        showLogin();
+        throw new Error('יש להתחבר מחדש.');
+    }
+
     if (!response.ok) {
         const detail = await response.text();
         throw new Error(detail || `Request failed with status ${response.status}.`);
@@ -10,9 +42,69 @@ async function request(url, options) {
     return response;
 }
 
+// --- UI helpers ----------------------------------------------------------
+
 function showMessage(message) {
     document.getElementById('message').textContent = message;
 }
+
+function showLoginMessage(message) {
+    document.getElementById('login-message').textContent = message;
+}
+
+function showLogin() {
+    clearToken();
+    iceCreams = [];
+    document.getElementById('login-panel').hidden = false;
+    document.getElementById('shop-panel').hidden = true;
+    document.getElementById('editForm').hidden = true;
+}
+
+function showShop() {
+    document.getElementById('login-panel').hidden = true;
+    document.getElementById('shop-panel').hidden = false;
+    document.getElementById('login-status').textContent = 'מחובר/ת';
+    getItems();
+}
+
+// --- auth ----------------------------------------------------------------
+
+async function login(event) {
+    event.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    try {
+        const response = await fetch(loginUri, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+
+        if (!response.ok) {
+            throw new Error('שם משתמש או סיסמה שגויים.');
+        }
+
+        // The login endpoint returns the token as plain text (ActionResult<string>).
+        // Read it as text and strip optional quotes in case it is JSON-encoded.
+        const raw = await response.text();
+        const token = raw.trim().replace(/^"|"$/g, '');
+        saveToken(token);
+        document.getElementById('login-password').value = '';
+        showLoginMessage('');
+        showShop();
+    } catch (error) {
+        showLoginMessage(error.message);
+    }
+}
+
+function logout() {
+    showLogin();
+    showMessage('');
+    showLoginMessage('');
+}
+
+// --- CRUD ----------------------------------------------------------------
 
 async function getItems() {
     try {
@@ -166,7 +258,17 @@ function displayItems(data) {
     iceCreams = data;
 }
 
+// --- wiring --------------------------------------------------------------
+
+document.getElementById('login-form').addEventListener('submit', login);
+document.getElementById('logout-button').addEventListener('click', logout);
 document.getElementById('add-form').addEventListener('submit', addItem);
 document.getElementById('edit-form').addEventListener('submit', updateItem);
 document.getElementById('close-edit').addEventListener('click', closeInput);
-getItems();
+
+// Start on the shop if a token is already stored, otherwise ask to log in.
+if (getToken()) {
+    showShop();
+} else {
+    showLogin();
+}
